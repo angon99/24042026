@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_c304ba15e4a366566c682364cf308185 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+        <div style="
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 430px;
+            z-index: 1000;
+            background-color: white;
+            padding: 12px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+        ">
+            <h4 style="margin:0; text-align:center; margin-bottom:8px;">📊 Monitoreo de Medios</h4>
+
+            <div style="display:flex; gap:10px;">
+                <div style="width:55%; border-right:1px solid #ddd; padding-right:8px;">
+                    <strong>🗂️ Conflictos por tipo</strong>
+                    <div style="max-height:120px; overflow-y:auto; margin-bottom:8px;">
+                        
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:green;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Medioambiental: <strong>3</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:#f78fb3;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Agrario: <strong>2</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:orange;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Social: <strong>2</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:blue;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Electoral: <strong>1</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:red;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Personas indígenas desaparecidas: <strong>1</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:gray;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Población indígena desplazada: <strong>0</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:black;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Crimen organizado: <strong>0</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:purple;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Político: <strong>0</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:cadetblue;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Religioso: <strong>0</strong></span>
+            </div>
+            
+                    </div>
+
+                    <strong>📅 Notas por día</strong>
+                    <div style="max-height:100px; overflow-y:auto;">
+                        
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>23/04/2026</span>
+                <span style="font-weight: bold;">9</span>
+            </div>
+            
+                    </div>
+                </div>
+
+                <div style="width:45%; padding-left:6px;">
+                    <strong>👥 Pueblos afectados</strong>
+                    <div style="max-height:120px; overflow-y:auto; margin-bottom:8px;">
+                        
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Náhuatl</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Wixárika</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Nahua, Mixteco y T...</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Yaqui</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Yoreme</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Tének y Nahua</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            <div style='color: #666; font-size: 10px; text-align: center;'>... y 3 más</div>
+                    </div>
+
+                    <strong>🧭 Contexto</strong><br>
+                    <small><strong>Periodo:</strong> 23/04/2026 a 23/04/2026</small><br>
+                    <small><strong>Pueblo:</strong> Todos los pueblos indígenas</small>
+
+                    <hr style="margin:8px 0;">
+
+                    <strong>📌 Total de notas consultadas</strong>
+                    <div style="font-size:20px; text-align:center; font-weight:bold; color:#2c3e50; margin-top:4px;">
+                        9
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    
+            <div class="folium-map" id="map_c304ba15e4a366566c682364cf308185" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_c304ba15e4a366566c682364cf308185 = L.map(
+                "map_c304ba15e4a366566c682364cf308185",
+                {
+                    center: [23.6345, -102.5528],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 5,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_09934452c6d93cbfc044e210b4c4b9f9 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_09934452c6d93cbfc044e210b4c4b9f9.addTo(map_c304ba15e4a366566c682364cf308185);
+        
+    
+            var feature_group_6ce344e93b5ab4b7fc2789f071d9b82e = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_8b2aa118d4e54aadd442c707523fc15e = L.circleMarker(
+                [20.7068341, -103.3406286],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_6ce344e93b5ab4b7fc2789f071d9b82e);
+        
+    
+        var popup_bc24b247415182b118564ff13c3e1623 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_4006bd0789e6f55934e59a1a8e598f00 = $(`<div id="html_4006bd0789e6f55934e59a1a8e598f00" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Se repetirá consulta en Bolaños, Jalisco, resuelve Sala Superior del Tribunal Electoral</strong><br>                 <small><strong>📌Lugar:</strong> Bolaños, Guadalajara</small><br>                 <small><strong>👥Pueblo:</strong> Wixárika</small><br>                 <small><strong>🌍Tipo:</strong> Electoral</small><br>                 <small><strong>📅Fecha:</strong> 23/04/2026</small><br>                 <p style="font-size:11px;">                     La Sala Superior del Tribunal Electoral del Poder Judicial de la Federación (TEPJF) revocó la consulta realizada por el ...                 </p>                 <a href='https://heraldodemexico.com.mx/nacional/2026/4/22/se-repetira-consulta-en-bolanos-jalisco-resuelve-sala-superior-del-tribunal-electoral-800492.html' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_bc24b247415182b118564ff13c3e1623.setContent(html_4006bd0789e6f55934e59a1a8e598f00);
+            
+        
+
+        circle_marker_8b2aa118d4e54aadd442c707523fc15e.bindPopup(popup_bc24b247415182b118564ff13c3e1623)
+        ;
+
+        
+    
+    
+            circle_marker_8b2aa118d4e54aadd442c707523fc15e.bindTooltip(
+                `<div>
+                     Wixárika - Se repetirá consulta en Bolaños, Jalisco, resuelve Sala Superior del Tribunal Electoral
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_6ce344e93b5ab4b7fc2789f071d9b82e.addTo(map_c304ba15e4a366566c682364cf308185);
+        
+    
+            var feature_group_2e76ea6f492660f3fbd0b2ca07999f01 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_a4ff9715d94f21d6750c7aea0ce5724f = L.circleMarker(
+                [17.4225, -97.761111],
+                {"bubblingMouseEvents": true, "color": "#f78fb3", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f78fb3", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_2e76ea6f492660f3fbd0b2ca07999f01);
+        
+    
+        var popup_b1bfeb10e0a1b9e978784bae44d39152 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_5df1a28c58fd6d37ce9a41b77f9a5658 = $(`<div id="html_5df1a28c58fd6d37ce9a41b77f9a5658" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Santo Domingo Yosoñama y San Juan Mixtepec avanzan en la ruta de la paz</strong><br>                 <small><strong>📌Lugar:</strong> Yosoñama, Oaxaca</small><br>                 <small><strong>👥Pueblo:</strong> Mixe</small><br>                 <small><strong>🌍Tipo:</strong> Agrario</small><br>                 <small><strong>📅Fecha:</strong> 23/04/2026</small><br>                 <p style="font-size:11px;">                     Luego de más de cinco décadas de conflicto agrario, este miércoles en presencia del Gobernador, se presentaron avances e...                 </p>                 <a href='https://x.com/sofyvaldivia/status/2047327380289536476?s=20' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_b1bfeb10e0a1b9e978784bae44d39152.setContent(html_5df1a28c58fd6d37ce9a41b77f9a5658);
+            
+        
+
+        circle_marker_a4ff9715d94f21d6750c7aea0ce5724f.bindPopup(popup_b1bfeb10e0a1b9e978784bae44d39152)
+        ;
+
+        
+    
+    
+            circle_marker_a4ff9715d94f21d6750c7aea0ce5724f.bindTooltip(
+                `<div>
+                     Mixe - Santo Domingo Yosoñama y San Juan Mixtepec avanzan en la ruta de la paz
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dfc449fa7d1ffb26efbcbd40fd4a8550 = L.circleMarker(
+                [16.3858645, -95.3231768],
+                {"bubblingMouseEvents": true, "color": "#f78fb3", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f78fb3", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_2e76ea6f492660f3fbd0b2ca07999f01);
+        
+    
+        var popup_5a7685a1b8fe47aed35358ae148e7ca3 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_f54919864376b97fdaa2cdc5324bed2f = $(`<div id="html_f54919864376b97fdaa2cdc5324bed2f" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Escala conflicto por linderos en zona de Guiengola</strong><br>                 <small><strong>📌Lugar:</strong> Guiengola, Oaxaca</small><br>                 <small><strong>👥Pueblo:</strong> Zapoteco</small><br>                 <small><strong>🌍Tipo:</strong> Agrario</small><br>                 <small><strong>📅Fecha:</strong> 23/04/2026</small><br>                 <p style="font-size:11px;">                     Comuneros, avecindados y colonos de la "Sección Los Tamarindos, de la comunidad                 </p>                 <a href='https://www.nvinoticias.com/oaxaca/politica/escala-conflicto-por-linderos-en-zona-de-guiengola/186406' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_5a7685a1b8fe47aed35358ae148e7ca3.setContent(html_f54919864376b97fdaa2cdc5324bed2f);
+            
+        
+
+        circle_marker_dfc449fa7d1ffb26efbcbd40fd4a8550.bindPopup(popup_5a7685a1b8fe47aed35358ae148e7ca3)
+        ;
+
+        
+    
+    
+            circle_marker_dfc449fa7d1ffb26efbcbd40fd4a8550.bindTooltip(
+                `<div>
+                     Zapoteco - Escala conflicto por linderos en zona de Guiengola
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_2e76ea6f492660f3fbd0b2ca07999f01.addTo(map_c304ba15e4a366566c682364cf308185);
+        
+    
+            var feature_group_64d89ef8b9eb01ed2c138e24f6a4ef6a = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_2f7ec131e95e2113ba0e93502c001369 = L.circleMarker(
+                [17.5271292, -98.5855376],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_64d89ef8b9eb01ed2c138e24f6a4ef6a);
+        
+    
+        var popup_3661cba9c5b425ead8ea52999d8c0839 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_c4130f9e3e06696d8b3b6c0eb755b809 = $(`<div id="html_c4130f9e3e06696d8b3b6c0eb755b809" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Impunidad total: a un año del cobarde asesinato de Marco Antonio Suástegui</strong><br>                 <small><strong>📌Lugar:</strong> Tlapa de Comonfort, Guerrero</small><br>                 <small><strong>👥Pueblo:</strong> Tlapaneco</small><br>                 <small><strong>🌍Tipo:</strong> Personas indígenas desaparecidas</small><br>                 <small><strong>📅Fecha:</strong> 23/04/2026</small><br>                 <p style="font-size:11px;">                     El 18 de abril de 2025, un hombre se acercó a Marco Antonio Suástegui Muñoz y le disparó en varias ocasiones                 </p>                 <a href='https://www.tlachinollan.org/impunidad-total-a-un-ano-del-cobarde-asesinato-de-marco-antonio-suastegui/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_3661cba9c5b425ead8ea52999d8c0839.setContent(html_c4130f9e3e06696d8b3b6c0eb755b809);
+            
+        
+
+        circle_marker_2f7ec131e95e2113ba0e93502c001369.bindPopup(popup_3661cba9c5b425ead8ea52999d8c0839)
+        ;
+
+        
+    
+    
+            circle_marker_2f7ec131e95e2113ba0e93502c001369.bindTooltip(
+                `<div>
+                     Tlapaneco - Impunidad total: a un año del cobarde asesinato de Marco Antonio Suástegui
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_64d89ef8b9eb01ed2c138e24f6a4ef6a.addTo(map_c304ba15e4a366566c682364cf308185);
+        
+    
+            var feature_group_4a83a120433df1759b9a70257dc63767 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_acca4125d9c9d7fef744aee95f266c90 = L.circleMarker(
+                [16.8680495, -99.8940182],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_4a83a120433df1759b9a70257dc63767);
+        
+    
+        var popup_5a48084d88980c56298a079cb11071d3 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_bf623a153133da1cec60b3274a0d85cd = $(`<div id="html_bf623a153133da1cec60b3274a0d85cd" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Comerciantes indígenas recurren a amparos para evitar desalojo de la Costera</strong><br>                 <small><strong>📌Lugar:</strong> Acapulco, Guerrero</small><br>                 <small><strong>👥Pueblo:</strong> Nahua, Mixteco y Tlapaneco</small><br>                 <small><strong>🌍Tipo:</strong> Social</small><br>                 <small><strong>📅Fecha:</strong> 23/04/2026</small><br>                 <p style="font-size:11px;">                     Integrante de la organización de Indígenas Radicados en Acapulco que se dedican al comercio informal en la costera Migue...                 </p>                 <a href='https://oem.com.mx/elsoldeacapulco/local/comerciantes-indigenas-recurren-a-amparos-para-evitar-desalojo-de-la-costera-29622679' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_5a48084d88980c56298a079cb11071d3.setContent(html_bf623a153133da1cec60b3274a0d85cd);
+            
+        
+
+        circle_marker_acca4125d9c9d7fef744aee95f266c90.bindPopup(popup_5a48084d88980c56298a079cb11071d3)
+        ;
+
+        
+    
+    
+            circle_marker_acca4125d9c9d7fef744aee95f266c90.bindTooltip(
+                `<div>
+                     Nahua, Mixteco y Tlapaneco - Comerciantes indígenas recurren a amparos para evitar desalojo de la Costera
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_819ee5c5308aa30e4b0293493a712c33 = L.circleMarker(
+                [32.4846639, -114.7852687],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_4a83a120433df1759b9a70257dc63767);
+        
+    
+        var popup_fcc1220a33e6a54171b61e4dc783f5ea = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_70bccee0700142de57d0ac1c3338d3e8 = $(`<div id="html_70bccee0700142de57d0ac1c3338d3e8" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Madrugan a las 2 am para trabajar y no tienen agua; así vive una comunidad Yaqui en Sonora</strong><br>                 <small><strong>📌Lugar:</strong> Obregon, Sonora</small><br>                 <small><strong>👥Pueblo:</strong> Yaqui</small><br>                 <small><strong>🌍Tipo:</strong> Social</small><br>                 <small><strong>📅Fecha:</strong> 23/04/2026</small><br>                 <p style="font-size:11px;">                     Asentados en las inmediaciones de Ciudad Obregón enfrenta condiciones de precariedad que van desde la falta de agua pota...                 </p>                 <a href='https://www.elimparcial.com/mxl/sanluis/2026/04/23/madrugan-a-las-2-am-para-trabajar-y-no-tienen-agua-asi-vive-una-comunidad-yaqui-en-sonora/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_fcc1220a33e6a54171b61e4dc783f5ea.setContent(html_70bccee0700142de57d0ac1c3338d3e8);
+            
+        
+
+        circle_marker_819ee5c5308aa30e4b0293493a712c33.bindPopup(popup_fcc1220a33e6a54171b61e4dc783f5ea)
+        ;
+
+        
+    
+    
+            circle_marker_819ee5c5308aa30e4b0293493a712c33.bindTooltip(
+                `<div>
+                     Yaqui - Madrugan a las 2 am para trabajar y no tienen agua; así vive una comunidad Yaqui en Sonora
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_4a83a120433df1759b9a70257dc63767.addTo(map_c304ba15e4a366566c682364cf308185);
+        
+    
+            var feature_group_b848c93926b8663c249024a99a4e9cd8 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_b848c93926b8663c249024a99a4e9cd8.addTo(map_c304ba15e4a366566c682364cf308185);
+        
+    
+            var feature_group_8cdf6d75d42d7d8c087d97f20d1bf5f1 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_8cdf6d75d42d7d8c087d97f20d1bf5f1.addTo(map_c304ba15e4a366566c682364cf308185);
+        
+    
+            var feature_group_03203c87bef81897bf3e6090bff4b5e2 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_03203c87bef81897bf3e6090bff4b5e2.addTo(map_c304ba15e4a366566c682364cf308185);
+        
+    
+            var feature_group_e6d6e7c1d4753c85ec008ae3f8b137fd = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_572d42ee80ac84e284eb55458e840999 = L.circleMarker(
+                [19.3350716, -96.7527204],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_e6d6e7c1d4753c85ec008ae3f8b137fd);
+        
+    
+        var popup_daae58dfa0015386d71967e97e89b10e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e242c0f270592df28f2ab6eff42850b5 = $(`<div id="html_e242c0f270592df28f2ab6eff42850b5" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Comunidades logran fallo que ordena descontaminar los ríos de la cuenca La Antigua</strong><br>                 <small><strong>📌Lugar:</strong> Jalcomulco, Veracruz</small><br>                 <small><strong>👥Pueblo:</strong> Náhuatl</small><br>                 <small><strong>🌍Tipo:</strong> Medioambiental</small><br>                 <small><strong>📅Fecha:</strong> 23/04/2026</small><br>                 <p style="font-size:11px;">                     Desde la zona montañosa de la Sierra Madre Oriental hasta su desembocadura en el Golfo de México, el río La Antigua, en ...                 </p>                 <a href='https://desinformemonos.org/comunidades-logran-fallo-que-ordena-descontaminar-los-rios-de-la-cuenca-la-antigua/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_daae58dfa0015386d71967e97e89b10e.setContent(html_e242c0f270592df28f2ab6eff42850b5);
+            
+        
+
+        circle_marker_572d42ee80ac84e284eb55458e840999.bindPopup(popup_daae58dfa0015386d71967e97e89b10e)
+        ;
+
+        
+    
+    
+            circle_marker_572d42ee80ac84e284eb55458e840999.bindTooltip(
+                `<div>
+                     Náhuatl - Comunidades logran fallo que ordena descontaminar los ríos de la cuenca La Antigua
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bca8c7592d8a0df70d61a8c41de5118c = L.circleMarker(
+                [25.601363, -109.054311],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_e6d6e7c1d4753c85ec008ae3f8b137fd);
+        
+    
+        var popup_4da4ea3b5f38c4881dd19820e5b6d095 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_b72ccd44a6abcd2429680e85789b5caf = $(`<div id="html_b72ccd44a6abcd2429680e85789b5caf" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Comunidades indígenas protestan contra Mexinol en arranque de obra en Topolobampo</strong><br>                 <small><strong>📌Lugar:</strong> Topolobampo, Sinaloa</small><br>                 <small><strong>👥Pueblo:</strong> Yoreme</small><br>                 <small><strong>🌍Tipo:</strong> Medioambiental</small><br>                 <small><strong>📅Fecha:</strong> 23/04/2026</small><br>                 <p style="font-size:11px;">                     Integrantes de comunidades indígenas y del colectivo "Aquí No" se manifestaron durante el arranque de la planta de Mexin...                 </p>                 <a href='https://www.debate.com.mx/sinaloa/losmochis/comunidades-indigenas-protestan-contra-mexinol-en-arranque-de-obra-en-topolobampo-20260423-0030.html' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_4da4ea3b5f38c4881dd19820e5b6d095.setContent(html_b72ccd44a6abcd2429680e85789b5caf);
+            
+        
+
+        circle_marker_bca8c7592d8a0df70d61a8c41de5118c.bindPopup(popup_4da4ea3b5f38c4881dd19820e5b6d095)
+        ;
+
+        
+    
+    
+            circle_marker_bca8c7592d8a0df70d61a8c41de5118c.bindTooltip(
+                `<div>
+                     Yoreme - Comunidades indígenas protestan contra Mexinol en arranque de obra en Topolobampo
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e340bb2b58cba9e18be8c12b2d11be91 = L.circleMarker(
+                [21.6188931, -98.8773263],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_e6d6e7c1d4753c85ec008ae3f8b137fd);
+        
+    
+        var popup_9c8e105c2170e145f217d527b508252e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_32be6b4cdb356697a8c943cae8903d49 = $(`<div id="html_32be6b4cdb356697a8c943cae8903d49" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Representantes de comunidades indígenas participan en el foro “No al fracking”</strong><br>                 <small><strong>📌Lugar:</strong> San Antonio, San Luis Potosí</small><br>                 <small><strong>👥Pueblo:</strong> Tének y Nahua</small><br>                 <small><strong>🌍Tipo:</strong> Medioambiental</small><br>                 <small><strong>📅Fecha:</strong> 23/04/2026</small><br>                 <p style="font-size:11px;">                     Es necesario conocer conclusiones del comité científico sobre la propuesta de implementar fracking                 </p>                 <a href='https://laorquesta.mx/representantes-de-comunidades-indigenas-participan-en-el-foro-no-al-fracking/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_9c8e105c2170e145f217d527b508252e.setContent(html_32be6b4cdb356697a8c943cae8903d49);
+            
+        
+
+        circle_marker_e340bb2b58cba9e18be8c12b2d11be91.bindPopup(popup_9c8e105c2170e145f217d527b508252e)
+        ;
+
+        
+    
+    
+            circle_marker_e340bb2b58cba9e18be8c12b2d11be91.bindTooltip(
+                `<div>
+                     Tének y Nahua - Representantes de comunidades indígenas participan en el foro “No al fracking”
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_e6d6e7c1d4753c85ec008ae3f8b137fd.addTo(map_c304ba15e4a366566c682364cf308185);
+        
+    
+            var feature_group_c656c12ff3b8ab753ba610226198a15e = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_c656c12ff3b8ab753ba610226198a15e.addTo(map_c304ba15e4a366566c682364cf308185);
+        
+    
+            var layer_control_71bb40ab157e54af79a28aab0173b9ef_layers = {
+                base_layers : {
+                    "Conflictos" : tile_layer_09934452c6d93cbfc044e210b4c4b9f9,
+                },
+                overlays :  {
+                    "Electoral" : feature_group_6ce344e93b5ab4b7fc2789f071d9b82e,
+                    "Agrario" : feature_group_2e76ea6f492660f3fbd0b2ca07999f01,
+                    "Personas ind\u00edgenas desaparecidas" : feature_group_64d89ef8b9eb01ed2c138e24f6a4ef6a,
+                    "Social" : feature_group_4a83a120433df1759b9a70257dc63767,
+                    "Poblaci\u00f3n ind\u00edgena desplazada" : feature_group_b848c93926b8663c249024a99a4e9cd8,
+                    "Crimen organizado" : feature_group_8cdf6d75d42d7d8c087d97f20d1bf5f1,
+                    "Pol\u00edtico" : feature_group_03203c87bef81897bf3e6090bff4b5e2,
+                    "Medioambiental" : feature_group_e6d6e7c1d4753c85ec008ae3f8b137fd,
+                    "Religioso" : feature_group_c656c12ff3b8ab753ba610226198a15e,
+                },
+            };
+            let layer_control_71bb40ab157e54af79a28aab0173b9ef = L.control.layers(
+                layer_control_71bb40ab157e54af79a28aab0173b9ef_layers.base_layers,
+                layer_control_71bb40ab157e54af79a28aab0173b9ef_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_c304ba15e4a366566c682364cf308185);
+
+        
+    
+            map_c304ba15e4a366566c682364cf308185.fitBounds(
+                [[19.3350716, -96.7527204], [20.7068341, -103.3406286], [16.8680495, -99.8940182], [32.4846639, -114.7852687], [25.601363, -109.054311], [21.6188931, -98.8773263], [17.4225, -97.761111], [16.3858645, -95.3231768], [17.5271292, -98.5855376]],
+                {}
+            );
+        
+</script>
+</html>
